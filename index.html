@@ -223,7 +223,10 @@ body.nofit .deck{width:100%;height:100%;flex:1 1 auto;transform:none}
 
 /* ---------- slide 5 : the machine ---------- */
 .m-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:6px}
-.sub5{color:var(--muted);font-size:13px;line-height:1.4;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sub5row{display:flex;align-items:center;gap:12px;margin-bottom:2px}
+.sub5{color:var(--muted);font-size:13px;line-height:1.4;margin:0;flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.build-btn{flex:0 0 auto;appearance:none;cursor:pointer;font:inherit;font-family:"Sora";font-weight:600;font-size:11px;letter-spacing:.03em;color:var(--brand-ink);background:rgba(47,107,255,.1);border:1px solid var(--line-strong);border-radius:999px;padding:5px 13px;transition:border-color .2s,background .2s}
+.build-btn:hover{border-color:var(--brand);background:rgba(47,107,255,.2)}
 .m-head h2{font-size:clamp(23px,3.3vw,38px);font-weight:600}
 .m-head .sub{color:var(--muted);font-size:13.5px;margin-top:5px;max-width:52ch;line-height:1.5}
 .tally{display:flex;gap:10px;flex:0 0 auto}
@@ -266,15 +269,15 @@ body.nofit .deck{width:100%;height:100%;flex:1 1 auto;transform:none}
 .engine-line{font-family:"Sora";font-weight:600;font-size:clamp(14px,1.7vw,18px);color:var(--ink);margin-top:4px}
 .engine-line span{color:var(--cyan)}
 /* status board (slide 5) */
-.track{position:relative;height:30px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--line);margin:10px 0 26px}
-.track .seg{position:absolute;top:0;bottom:0;width:0;transition:width .95s cubic-bezier(.2,.7,.2,1)}
-.slide.active .track .seg{width:var(--w)}
-.track .seg.d{left:0;--w:30.77%;background:linear-gradient(180deg,#34e0a6,#1fae7f);border-radius:11px 0 0 11px;transition-delay:.15s}
-.track .seg.p{left:30.77%;--w:53.85%;transition-delay:.55s;background:repeating-linear-gradient(135deg,#ffbe55,#ffbe55 11px,#f0a938 11px,#f0a938 22px)}
-.track .seg.s{left:84.62%;--w:15.38%;transition-delay:1s;background:rgba(111,151,255,.26);border-radius:0 11px 11px 0}
-.track .marker{position:absolute;top:-7px;bottom:-7px;left:76.92%;width:2px;background:var(--ink);z-index:4;opacity:0;transition:opacity .4s .95s}
-.slide.active .track .marker{opacity:.9}
+.track{position:relative;height:30px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--line);margin:36px 0 24px}
+.track .seg{position:absolute;top:0;bottom:0;width:0;transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.track .seg.d{left:0;background:linear-gradient(180deg,#34e0a6,#1fae7f);border-radius:11px 0 0 11px}
+.track .seg.s{left:85.71%;background:rgba(111,151,255,.3);border-radius:0 11px 11px 0}
+.track .marker{position:absolute;top:-7px;bottom:-7px;left:83.33%;width:2px;background:var(--ink);z-index:4;opacity:.9;transition:background .3s,box-shadow .3s}
+.track .marker.hit{background:var(--green);box-shadow:0 0 10px var(--green)}
 .track .marker b{position:absolute;top:calc(100% + 4px);left:50%;transform:translateX(-50%);white-space:nowrap;font-family:"Sora";font-weight:600;font-size:10px;letter-spacing:.08em;color:var(--ink)}
+.track .pmbadge{position:absolute;left:83.33%;top:-34px;transform:translateX(-50%) scale(.7);background:var(--green);color:#06130d;font-family:"Sora";font-weight:700;font-size:11.5px;letter-spacing:.05em;padding:6px 16px;border-radius:999px;white-space:nowrap;opacity:0;transition:opacity .35s,transform .35s cubic-bezier(.34,1.56,.64,1);box-shadow:0 0 0 3px rgba(46,211,154,.2),0 8px 22px rgba(46,211,154,.5);z-index:6}
+.track .pmbadge.show{opacity:1;transform:translateX(-50%) scale(1)}
 .scale{display:flex;flex-wrap:wrap;gap:16px;align-items:center;font-size:12px;color:var(--muted);margin-bottom:12px}
 .scale span{display:inline-flex;align-items:center;gap:7px}
 .scale i{width:11px;height:11px;border-radius:3px;display:inline-block}
@@ -297,13 +300,62 @@ body.nofit .deck{width:100%;height:100%;flex:1 1 auto;transform:none}
 .it .xt b{display:block;font-weight:550;font-size:12.5px;line-height:1.25;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .it .xt s{text-decoration:none;font-size:10px;line-height:1.2;color:var(--muted)}
 .it .tg{flex:0 0 auto;font-family:"Sora";font-weight:600;font-size:9.5px;letter-spacing:.05em;color:var(--c);border:1px solid var(--cbd);border-radius:999px;padding:3px 8px;white-space:nowrap}
-.board-note{margin-top:10px;font-size:11.5px;color:var(--muted);line-height:1.45}
+.board-note{margin-top:6px;font-size:11.5px;color:var(--muted);line-height:1.45}
 .board-note b{color:var(--ink-dim);font-weight:550}
 .it .tg.risk{color:var(--red);border-color:rgba(255,107,122,.42)}
 .it.risk .mk{background:var(--red);box-shadow:0 0 0 3px rgba(255,107,122,.18)}
 .live-row .tag.risk{color:var(--red);border-color:rgba(255,107,122,.42)}
 .slide[data-name="The ten"]{padding-top:14px;padding-bottom:14px;justify-content:flex-start}
 @media (max-width:860px){.lanes{grid-template-columns:1fr}.track{margin-top:34px}.scale .reach{margin-left:0;flex-basis:100%}}
+/* delivered wall (slide 5) */
+.lanes5{display:grid;grid-template-columns:2.4fr 1fr;gap:16px;align-items:stretch}
+.dwall{border:1px solid var(--line);border-radius:14px;padding:12px 15px;background:linear-gradient(180deg,var(--panel),var(--bg-2))}
+.dwall-h{display:flex;align-items:center;font-family:"Sora";font-weight:600;font-size:14px;color:var(--ink);padding-bottom:8px;margin-bottom:9px;border-bottom:1px solid var(--line)}
+.dwall-h::before{content:"";width:9px;height:9px;border-radius:3px;background:var(--green);margin-right:9px}
+.dwall-h .n{margin-left:auto;font-family:"Sora";font-weight:600;font-size:12px;color:var(--green);background:rgba(46,211,154,.13);border-radius:999px;padding:3px 11px}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px}
+.dgroup{font-family:"Sora";font-weight:600;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-bottom:4px}
+.dx{flex:1 1 auto;min-width:0}
+.dx b{display:block;font-weight:550;font-size:12.5px;line-height:1.2;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dx s{text-decoration:none;font-size:9.5px;line-height:1.2;color:var(--muted)}
+.dit{display:flex;align-items:center;gap:9px;padding:4px 0;opacity:0;transform:translateY(6px)}
+.dit.in{opacity:1;transform:none;transition:opacity .4s,transform .4s}
+.dit .tick{flex:0 0 auto;width:17px;height:17px;border-radius:50%;background:rgba(46,211,154,.15);border:1px solid rgba(46,211,154,.45);color:var(--green);font-size:10px;font-weight:700;display:grid;place-items:center;transform:scale(0)}
+.dit.in .tick{transform:scale(1);transition:transform .34s cubic-bezier(.34,1.56,.64,1)}
+.beyond{border:1px solid var(--line);border-radius:14px;padding:12px 15px;background:linear-gradient(180deg,var(--panel),var(--bg-2));display:flex;flex-direction:column}
+.beyond-list{flex:1;display:flex;flex-direction:column;justify-content:flex-start}
+.beyond-h{display:flex;align-items:center;font-family:"Sora";font-weight:600;font-size:14px;color:var(--ink);padding-bottom:8px;margin-bottom:9px;border-bottom:1px solid var(--line)}
+.beyond-h::before{content:"";width:9px;height:9px;border-radius:3px;background:#6f97ff;margin-right:9px}
+.beyond-h .n{margin-left:auto;font-family:"Sora";font-weight:600;font-size:12px;color:#6f97ff;background:rgba(111,151,255,.13);border-radius:999px;padding:3px 11px}
+.bit{display:flex;align-items:center;gap:9px;padding:4px 0;opacity:0;transform:translateY(6px)}
+.bit:last-child{border-bottom:0}
+.bit.in{opacity:1;transform:none;transition:opacity .4s,transform .4s}
+.bit .bmk{flex:0 0 auto;width:8px;height:8px;border-radius:50%;background:#6f97ff;box-shadow:0 0 0 3px rgba(111,151,255,.16)}
+.bit .btg{flex:0 0 auto;font-family:"Sora";font-weight:600;font-size:9px;letter-spacing:.05em;color:#6f97ff;border:1px solid rgba(111,151,255,.36);border-radius:999px;padding:3px 7px;white-space:nowrap}
+.bit .btg.risk{color:var(--red);border-color:rgba(255,107,122,.42)}
+.bit .wip{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;font-family:"Sora";font-weight:600;font-size:9px;letter-spacing:.06em;color:var(--amber);border:1px solid rgba(255,180,61,.4);background:rgba(255,180,61,.1);border-radius:999px;padding:3px 8px;white-space:nowrap}
+.bit .wip::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--amber);animation:pulse 1.6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.dit,.bit{opacity:1!important;transform:none!important}.dit .tick{transform:scale(1)!important}}
+/* 2027 road ahead */
+.road-sub{color:var(--ink-dim);font-size:clamp(13.5px,1.5vw,15.5px);line-height:1.55;margin:10px 0 18px;max-width:84ch}
+.road-sub b{color:var(--ink);font-weight:600}
+.thrusts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
+.thrust{border:1px solid var(--line);border-radius:16px;padding:20px 20px 22px;background:linear-gradient(180deg,var(--panel),var(--bg-2));position:relative;overflow:hidden;display:flex;flex-direction:column}
+.thrust::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--line-strong)}
+.thrust.lead::before{background:var(--grad)}
+.thrust.lead{border-color:rgba(54,209,255,.3)}
+.th-top{display:flex;align-items:flex-start;gap:13px;margin-bottom:15px}
+.th-no{font-family:"Sora";font-weight:700;font-size:22px;line-height:1;color:var(--faint);letter-spacing:-.02em}
+.thrust.lead .th-no{color:var(--cyan)}
+.th-ttl b{display:block;font-family:"Sora";font-weight:600;font-size:17px;color:var(--ink);line-height:1.1}
+.th-ttl s{text-decoration:none;display:block;font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.3}
+.th-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:11px}
+.th-list li{position:relative;padding-left:16px;font-size:12.8px;line-height:1.5;color:var(--ink-dim)}
+.th-list li::before{content:"";position:absolute;left:0;top:7px;width:6px;height:6px;border-radius:2px;background:var(--brand-ink)}
+.thrust.lead .th-list li::before{background:var(--cyan)}
+.th-list li b{color:var(--ink);font-weight:600}
+.th-list li em{font-style:normal;color:var(--muted);font-size:11px;font-family:"Sora"}
+.slide[data-name="2027"]{padding-top:16px;padding-bottom:16px;justify-content:flex-start}
 /* live list (slide 6) */
 .live{display:flex;flex-direction:column;gap:8px;margin-top:14px}
 .live-row{display:flex;align-items:center;gap:16px;border:1px solid var(--line);border-radius:14px;padding:10px 18px;background:linear-gradient(180deg,var(--panel),var(--bg-2))}
@@ -336,7 +388,7 @@ body.nofit .deck{width:100%;height:100%;flex:1 1 auto;transform:none}
 .res-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(20px,3vw,40px)}
 .res-col h3{font-size:14px;color:var(--muted);font-weight:500;font-family:"Sora";letter-spacing:.04em;margin-bottom:12px}
 .ticket{display:flex;align-items:center;gap:14px;text-decoration:none;border:1px solid var(--line);border-radius:12px;
-  padding:13px 15px;background:var(--panel);margin-bottom:9px;transition:border-color .2s,background .2s,transform .12s}
+  padding:10px 13px;background:var(--panel);margin-bottom:6px;transition:border-color .2s,background .2s,transform .12s}
 .ticket:hover{border-color:var(--brand);background:rgba(47,107,255,.09);transform:translateX(3px)}
 .ticket .key{font-family:"Sora";font-weight:600;font-size:12.5px;color:#06101f;background:var(--grad);
   border-radius:7px;padding:5px 9px;flex:0 0 auto;letter-spacing:.01em}
@@ -346,6 +398,15 @@ body.nofit .deck{width:100%;height:100%;flex:1 1 auto;transform:none}
 .ticket .go{color:var(--muted);font-size:15px;flex:0 0 auto}
 .ticket:hover .go{color:var(--cyan)}
 .res-foot{margin-top:18px;font-size:12px;color:var(--muted-2);text-align:center}
+.res-groups{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.res-card{border:1px solid var(--line);border-radius:14px;padding:15px 16px 12px;background:linear-gradient(180deg,var(--panel),var(--bg-2))}
+.res-card h3{font-size:12px;color:var(--muted);font-weight:600;font-family:"Sora";letter-spacing:.06em;text-transform:uppercase;margin:0 0 11px;display:flex;align-items:center;gap:8px}
+.res-card h3::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--dot,var(--brand-ink))}
+.res-card .ticket:last-child{margin-bottom:0}
+.ticket .tstat{flex:0 0 auto;font-family:"Sora";font-weight:600;font-size:8.5px;letter-spacing:.06em;border-radius:999px;padding:3px 7px;white-space:nowrap;border:1px solid}
+.ticket .tstat.done{color:var(--green);border-color:rgba(46,211,154,.4);background:rgba(46,211,154,.1)}
+.ticket .tstat.wip{color:var(--amber);border-color:rgba(255,180,61,.4);background:rgba(255,180,61,.1);display:inline-flex;align-items:center;gap:4px}
+.ticket .tstat.wip::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--amber);animation:pulse 1.6s ease-in-out infinite}
 
 /* ---------- responsive ---------- */
 @media (max-width:860px){
@@ -353,7 +414,7 @@ body.nofit .deck{width:100%;height:100%;flex:1 1 auto;transform:none}
   .cd{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
   .cd .cap{margin-top:0}
   .gates{grid-template-columns:repeat(2,1fr)}
-  .dtop,.two,.res-grid{grid-template-columns:1fr}
+  .dtop,.two,.res-grid,.res-groups{grid-template-columns:1fr}
   .closeouts{grid-template-columns:1fr}
   .spine{display:none}
   .slide{justify-content:flex-start}
@@ -464,7 +525,7 @@ body.locked #fit{display:none}
           <div class="cd">
             <div class="big" id="cdBig">—</div>
             <div class="cap" id="cdCap">days remain to close every clause of the promise.</div>
-            <div class="date">Status as at 26 November 2026<s>Less than three weeks on the clock</s></div>
+            <div class="date">Status as at 1 December 2026<s>Less than two weeks on the clock</s></div>
           </div>
         </div>
       </div>
@@ -495,14 +556,14 @@ body.locked #fit{display:none}
             <div class="gauge" style="--circ:276;--off:35"><svg width="96" height="96" viewBox="0 0 96 96"><circle class="trk" cx="48" cy="48" r="44" fill="none" stroke-width="7"/><circle class="val" cx="48" cy="48" r="44" fill="none" stroke-width="7"/></svg><div class="mid"><b>2&nbsp;OF&nbsp;3</b></div></div>
             <p>Two live &mdash; Sunclass and Alliance; Icelandair and SAS configured and ready, the third live imminent.</p>
           </div>
-          <div class="gate g-amber">
+          <div class="gate g-green">
             <div class="g-ix">Gate 04</div><h3>The ten</h3>
-            <div class="gauge" style="--circ:276;--off:16"><svg width="96" height="96" viewBox="0 0 96 96"><circle class="trk" cx="48" cy="48" r="44" fill="none" stroke-width="7"/><circle class="val" cx="48" cy="48" r="44" fill="none" stroke-width="7"/></svg><div class="mid"><b>10+</b></div></div>
-            <p>Four delivered, seven at working POC &mdash; past the ten, with two more in reach.</p>
+            <div class="gauge" style="--circ:276;--off:0"><svg width="96" height="96" viewBox="0 0 96 96"><circle class="trk" cx="48" cy="48" r="44" fill="none" stroke-width="7"/><circle class="val" cx="48" cy="48" r="44" fill="none" stroke-width="7"/></svg><div class="mid"><b>DONE</b></div></div>
+            <p>Twelve use cases shipped &mdash; the ten, cleared and exceeded.</p>
           </div>
         </div>
         <div class="strip">
-          <span><b>Define</b> and <b>Prove</b> are done. The promise now comes down to less than three weeks &mdash; <span class="em">the remaining go-lives</span> and <span class="em">automation throughput</span>.</span>
+          <span><b>Definition</b>, <b>flagships</b> and <b>the ten</b> are all done. One gate remains &mdash; <span class="em">the third live promoter</span>, by 15 December.</span>
         </div>
       </div>
     </section>
@@ -561,65 +622,94 @@ body.locked #fit{display:none}
       <div class="wrap">
         <div class="m-head">
           <div>
-            <span class="kicker"><i></i>Gate 04 &mdash; the ten</span>
-            <h2 style="margin-top:7px">Past the ten &mdash; eleven in hand.</h2>
+            <span class="kicker"><i></i>Gate 04 &mdash; the ten, delivered</span>
+            <h2 style="margin-top:7px">Ten promised. <span style="color:var(--green)">Twelve delivered.</span></h2>
           </div>
           <div class="tally">
-            <div class="t"><b style="color:var(--green)">4</b><s>DELIVERED</s></div>
-            <div class="t"><b style="color:var(--amber)">7</b><s>AT&nbsp;POC</s></div>
-            <div class="t count"><b>11</b><s>PAST&nbsp;TEN</s></div>
+            <div class="t"><b style="color:var(--green)" id="tenCount">12</b><s>DELIVERED</s></div>
+            <div class="t"><b style="color:#6f97ff">2</b><s>BEYOND</s></div>
+            <div class="t count"><b>MET</b><s>THE&nbsp;PROMISE</s></div>
           </div>
         </div>
-        <p class="sub5">Four delivered and seven now at working POC &mdash; the promise line cleared, with two more in reach.</p>
+        <p class="sub5">Twelve use cases shipped &mdash; the promise of ten, cleared and exceeded.</p>
 
         <div class="track" aria-hidden="true">
           <div class="seg d"></div>
-          <div class="seg p"></div>
-          <div class="seg s"></div>
           <div class="marker"><b>THE PROMISE &middot; 10</b></div>
+          <div class="pmbadge" id="pmBadge">PROMISE MET &#10003;</div>
         </div>
-        <div class="lanes">
-          <div class="lane delivered">
-            <div class="lane-h">Delivered<span class="n">4</span></div>
-            <div class="it"><span class="mk"></span><div class="xt"><b>Regulation integration</b><s>CM&times;SM &middot; PPM-15</s></div><span class="tg">LIVE</span></div>
-            <div class="it"><span class="mk"></span><div class="xt"><b>Unified mobile app</b><s>TM&times;CM &middot; PPM-113</s></div><span class="tg">DONE</span></div>
-            <div class="it"><span class="mk"></span><div class="xt"><b>Training &harr; documents</b><s>CM&times;TM &middot; PPM-80</s></div><span class="tg">DONE</span></div>
-            <div class="it"><span class="mk"></span><div class="xt"><b>Forms &harr; TM365</b><s>Forms&times;TM &middot; PPM-42</s></div><span class="tg">DONE</span></div>
+        <div class="lanes5">
+          <div class="dwall">
+            <div class="dwall-h">Delivered <span class="n">12 &#10003;</span></div>
+            <div class="dgrid">
+              <div class="dcol">
+                <div class="dgroup">Platform integrations &middot; 4</div>
+                <div class="dit"><span class="tick">&#10003;</span><div class="dx"><b>Regulation integration</b><s>CM&times;SM &middot; PPM-15</s></div></div>
+                <div class="dit"><span class="tick">&#10003;</span><div class="dx"><b>Unified mobile app</b><s>TM&times;CM &middot; PPM-113</s></div></div>
+                <div class="dit"><span class="tick">&#10003;</span><div class="dx"><b>Training &harr; documents</b><s>CM&times;TM &middot; PPM-80</s></div></div>
+                <div class="dit"><span class="tick">&#10003;</span><div class="dx"><b>Forms &harr; TM365</b><s>Forms&times;TM &middot; PPM-42</s></div></div>
+                <div class="dgroup" style="margin-top:12px">Advanced reminders &middot; PPM-124</div>
+                <div class="dit"><span class="tick">&#10003;</span><div class="dx"><b>Audits &rarr; reminder</b><s>SM365 &middot; Outlook &amp; Teams</s></div></div>
+                <div class="dit"><span class="tick">&#10003;</span><div class="dx"><b>Audit finding due &rarr; reminder</b><s>SM365 &middot; Outlook &amp; Teams</s></div></div>
+              </div>
+              <div class="dcol">
+                <div class="dgroup">Advanced notifications &middot; PPM-123</div>
+                <div class="dit"><span class="tick">&#10003;</span><div class="dx"><b>Form submission &rarr; notify</b><s>CM365 &middot; Teams &amp; Email</s></div></div>
+                <div class="dit"><span class="tick">&#10003;</span><div class="dx"><b>Read &amp; Sign &rarr; notify</b><s>CM365 &middot; Teams &amp; Email</s></div></div>
+                <div class="dit"><span class="tick">&#10003;</span><div class="dx"><b>Document revision &rarr; notify</b><s>CM365 &middot; Teams &amp; Email</s></div></div>
+                <div class="dit"><span class="tick">&#10003;</span><div class="dx"><b>Manual expiry &rarr; notify</b><s>CM365 &middot; Teams &amp; Email &middot; new</s></div></div>
+                <div class="dit"><span class="tick">&#10003;</span><div class="dx"><b>Regulation changes &rarr; notify</b><s>SM365 &middot; Teams &amp; Email</s></div></div>
+                <div class="dit"><span class="tick">&#10003;</span><div class="dx"><b>Audit findings &rarr; notify</b><s>SM365 &middot; Teams &amp; Email</s></div></div>
+              </div>
+            </div>
           </div>
-          <div class="lane inprog">
-            <div class="lane-h">At POC<span class="n">7</span></div>
-            <div class="it wip"><span class="mk"></span><div class="xt"><b>Audit &rarr; notify</b><s>PPM-123</s></div><span class="tg">END-NOV</span></div>
-            <div class="it wip"><span class="mk"></span><div class="xt"><b>Audit finding &rarr; notify</b><s>PPM-123</s></div><span class="tg">END-NOV</span></div>
-            <div class="it wip"><span class="mk"></span><div class="xt"><b>Regulation revision &rarr; notify</b><s>PPM-123</s></div><span class="tg">END-NOV</span></div>
-            <div class="it wip"><span class="mk"></span><div class="xt"><b>Form submitted &rarr; notify</b><s>PPM-123</s></div><span class="tg">END-NOV</span></div>
-            <div class="it wip"><span class="mk"></span><div class="xt"><b>Read &amp; Sign digest &rarr; notify</b><s>PPM-123 &middot; new</s></div><span class="tg">END-NOV</span></div>
-            <div class="it wip"><span class="mk"></span><div class="xt"><b>Scheduled audit &rarr; reminder</b><s>PPM-124 &middot; unblocked</s></div><span class="tg">END-NOV</span></div>
-            <div class="it wip"><span class="mk"></span><div class="xt"><b>Audit finding due &rarr; reminder</b><s>PPM-124 &middot; unblocked</s></div><span class="tg">END-NOV</span></div>
-          </div>
-          <div class="lane stretch">
-            <div class="lane-h">In reach<span class="n">2</span></div>
-            <div class="it risk"><span class="mk"></span><div class="xt"><b>Audit findings &harr; documents</b><s>SM&times;CM &middot; PPM-125 &middot; early Dec</s></div><span class="tg risk">AT&nbsp;RISK</span></div>
-            <div class="it"><span class="mk"></span><div class="xt"><b>SafetyReporter</b><s>SM&times;CM &middot; PPM-120</s></div><span class="tg">NEXT</span></div>
+          <div class="beyond">
+            <div class="beyond-h">Up next <span class="n">4</span></div>
+            <div class="beyond-list">
+              <div class="bit"><span class="bmk"></span><div class="dx"><b>Future-effective regulations</b><s>SM365 &middot; PPM-126</s></div><span class="wip">WIP</span></div>
+              <div class="bit"><span class="bmk"></span><div class="dx"><b>Regulation DB replatforming</b><s>SM365 &middot; PPM-126</s></div><span class="wip">WIP</span></div>
+              <div class="bit"><span class="bmk"></span><div class="dx"><b>Audit findings &harr; documents</b><s>SM&times;CM &middot; PPM-125</s></div><span class="wip">WIP</span></div>
+              <div class="bit"><span class="bmk"></span><div class="dx"><b>SafetyReporter</b><s>SM&times;CM &middot; PPM-120</s></div><span class="wip">WIP</span></div>
+            </div>
           </div>
         </div>
 
-        <div class="board-note"><b>Notifications and reminders now both at POC</b> (PPM-123 / PPM-124, in Teams). PPM-125 remains at risk &mdash; early December &mdash; on a CM365 API block; further use cases sit in the pipeline beyond these.</div>
+        <div class="board-note"><b>Demonstrated in dev / pre-prod</b> &mdash; live across Teams, Outlook and SMTP email, with webhooks; Enterprise readiness (MS Exchange server integration) to follow. SM365 API changes committed, pending release.</div>
       </div>
     </section>
 
-    <!-- 6 · THE LIVE LIST -->
-    <section class="slide" data-name="The live list">
+    <!-- 6 · 2027 ROAD AHEAD -->
+    <section class="slide" data-name="2027">
       <div class="wrap">
-        <span class="kicker"><i></i>What it rides on</span>
-        <h2 style="font-size:clamp(25px,3.6vw,42px);font-weight:600;margin:12px 0 0">The live list</h2>
-        <p style="color:var(--muted);font-size:14px;line-height:1.55;margin:8px 0 0;max-width:62ch">The work in flight that closes the promise before 15 December &mdash; every item in build or ready to roll.</p>
-        <div class="live">
-          <div class="live-row"><span class="ind"></span><div class="mn"><b>Icelandair &mdash; go live</b><s>Training completed 26 Nov &mdash; UAT to be signed off before 11 December.</s></div><span class="tag">GO-LIVE</span></div>
-          <div class="live-row"><span class="ind"></span><div class="mn"><b>SAS &mdash; go live</b><s>Configured and ready &mdash; slipped to early December, pending their users&rsquo; sign-off to roll out.</s></div><span class="tag">GO-LIVE</span></div>
-          <div class="live-row"><span class="ind"></span><div class="mn"><b>Audit findings &harr; documents</b><s>PPM-125 blocked on a CM365 API change &mdash; now targeting early December.</s></div><span class="tag risk">AT&nbsp;RISK</span></div>
-          <div class="live-row"><span class="ind"></span><div class="mn"><b>Automation engine</b><s>Notifications and reminders both at POC in Teams &mdash; polish, productionise and extend channels.</s></div><span class="tag">POC</span></div>
+        <span class="kicker"><i></i>What&rsquo;s next &mdash; 2027</span>
+        <h2 style="font-size:clamp(25px,3.6vw,42px);font-weight:600;margin:12px 0 0">The road ahead</h2>
+        <p class="road-sub">Three thrusts for 2027 &mdash; <b>build what others can&rsquo;t</b>, <b>finish what we&rsquo;ve started</b>, and <b>turn adoption into revenue</b>.</p>
+        <div class="thrusts">
+          <div class="thrust lead">
+            <div class="th-top"><span class="th-no">01</span><div class="th-ttl"><b>Differentiation</b><s>Build what no one else can</s></div></div>
+            <ul class="th-list">
+              <li>Replatform the regulation database to ship <b>future-effective regulations</b> &mdash; revisions published ahead of their effective date <em>(PPM-126)</em></li>
+              <li>Strong customer validation; launch customers ready to adopt</li>
+              <li>A capability competitors don&rsquo;t offer</li>
+            </ul>
+          </div>
+          <div class="thrust">
+            <div class="th-top"><span class="th-no">02</span><div class="th-ttl"><b>Productionisation</b><s>Finish and harden what we&rsquo;ve built</s></div></div>
+            <ul class="th-list">
+              <li>Complete the remaining go-lives &mdash; <b>Icelandair</b> and <b>SAS</b></li>
+              <li>Productionise the automation &mdash; email / MS Exchange, scheduling and webhooks <em>(Q1 2027)</em></li>
+              <li>Finish the open integrations &mdash; Audit findings &harr; documents <em>(PPM-125)</em>, SafetyReporter <em>(PPM-120)</em></li>
+            </ul>
+          </div>
+          <div class="thrust">
+            <div class="th-top"><span class="th-no">03</span><div class="th-ttl"><b>Commercialisation</b><s>Turn adoption into revenue</s></div></div>
+            <ul class="th-list">
+              <li>Convert the pipeline into <b>paid integrations</b> &mdash; buying signals are strong</li>
+              <li>Stand up <b>Customer Advisory Boards</b> with early adopters and advocates</li>
+              <li>Keep a steady throughput of validation and ideas into 2027</li>
+            </ul>
+          </div>
         </div>
-        <div class="live-close">Define and prove are done. The build is ours to finish &mdash; <span>two customers configured and ready, waiting only on their teams to go live.</span></div>
       </div>
     </section>
 
@@ -627,22 +717,28 @@ body.locked #fit{display:none}
     <section class="slide" data-name="Resources">
       <div class="wrap">
         <span class="kicker"><i></i>Resource index &mdash; the work behind every claim</span>
-        <div class="res-grid" style="margin-top:18px">
-          <div class="res-col">
-            <h3>Inter-line integrations</h3>
-            <a class="ticket" href="https://comply365.atlassian.net/browse/PPM-15" target="_blank" rel="noopener"><span class="key">PPM-15</span><span class="tt"><b>Regulation integration</b><s>CM365 &harr; SM365 &middot; live</s></span><span class="go">&#8599;</span></a>
-            <a class="ticket" href="https://comply365.atlassian.net/browse/PPM-113" target="_blank" rel="noopener"><span class="key">PPM-113</span><span class="tt"><b>Unified mobile app</b><s>Training screens &middot; done</s></span><span class="go">&#8599;</span></a>
-            <a class="ticket" href="https://comply365.atlassian.net/browse/PPM-80" target="_blank" rel="noopener"><span class="key">PPM-80</span><span class="tt"><b>Training modules &harr; documents</b><s>CM365 &harr; TM365 &middot; done</s></span><span class="go">&#8599;</span></a>
-            <a class="ticket" href="https://comply365.atlassian.net/browse/PPM-42" target="_blank" rel="noopener"><span class="key">PPM-42</span><span class="tt"><b>Forms &harr; TM365 (Training Cancellation)</b><s>Automation concept &middot; done</s></span><span class="go">&#8599;</span></a>
-            <a class="ticket" href="https://comply365.atlassian.net/browse/PPM-125" target="_blank" rel="noopener"><span class="key">PPM-125</span><span class="tt"><b>Audit findings &harr; documents</b><s>SM365 &harr; CM365 &middot; at risk</s></span><span class="go">&#8599;</span></a>
-            <a class="ticket" href="https://comply365.atlassian.net/browse/PPM-120" target="_blank" rel="noopener"><span class="key">PPM-120</span><span class="tt"><b>SafetyReporter</b><s>SM365 &harr; CM365 &middot; next</s></span><span class="go">&#8599;</span></a>
+        <div class="res-groups" style="margin-top:18px">
+          <div class="res-card" style="--dot:var(--cyan)">
+            <h3>Mobile initiatives</h3>
+            <a class="ticket" href="https://comply365.atlassian.net/browse/PPM-113" target="_blank" rel="noopener"><span class="key">PPM-113</span><span class="tt"><b>Unified mobile app</b><s>CM365 &times; TM365</s></span><span class="tstat done">DONE</span><span class="go">&#8599;</span></a>
+            <a class="ticket" href="https://comply365.atlassian.net/browse/PPM-120" target="_blank" rel="noopener"><span class="key">PPM-120</span><span class="tt"><b>SafetyReporter</b><s>SM365 &harr; CM365</s></span><span class="tstat wip">WIP</span><span class="go">&#8599;</span></a>
           </div>
-          <div class="res-col">
-            <h3>Automation engine &amp; buffer</h3>
-            <a class="ticket" href="https://comply365.atlassian.net/browse/PPM-123" target="_blank" rel="noopener"><span class="key">PPM-123</span><span class="tt"><b>Advanced notifications</b><s>Prismatic &middot; source &times; channel</s></span><span class="go">&#8599;</span></a>
-            <a class="ticket" href="https://comply365.atlassian.net/browse/PPM-124" target="_blank" rel="noopener"><span class="key">PPM-124</span><span class="tt"><b>Advanced reminders</b><s>Prismatic &middot; due-date &rarr; calendar</s></span><span class="go">&#8599;</span></a>
-            <a class="ticket" href="https://comply365.atlassian.net/browse/PPM-42" target="_blank" rel="noopener"><span class="key">PPM-42</span><span class="tt"><b>Platform automation &amp; integration</b><s>The engine concept</s></span><span class="go">&#8599;</span></a>
-            <a class="ticket" href="https://comply365.atlassian.net/browse/PPM-115" target="_blank" rel="noopener"><span class="key">PPM-115</span><span class="tt"><b>Standardise UI fonts &amp; colours</b><s>Band B buffer &middot; not counted</s></span><span class="go">&#8599;</span></a>
+          <div class="res-card" style="--dot:var(--amber)">
+            <h3>Regulation &amp; audit</h3>
+            <a class="ticket" href="https://comply365.atlassian.net/browse/PPM-15" target="_blank" rel="noopener"><span class="key">PPM-15</span><span class="tt"><b>Regulation integration</b><s>SM365 &harr; CM365</s></span><span class="tstat done">DONE</span><span class="go">&#8599;</span></a>
+            <a class="ticket" href="https://comply365.atlassian.net/browse/PPM-125" target="_blank" rel="noopener"><span class="key">PPM-125</span><span class="tt"><b>Audit findings &harr; documents</b><s>SM365 &harr; CM365</s></span><span class="tstat wip">WIP</span><span class="go">&#8599;</span></a>
+          </div>
+          <div class="res-card" style="--dot:var(--brand-ink)">
+            <h3>Automation engine</h3>
+            <a class="ticket" href="https://comply365.atlassian.net/browse/PPM-123" target="_blank" rel="noopener"><span class="key">PPM-123</span><span class="tt"><b>Advanced notifications</b><s>Prismatic &middot; Teams &amp; Email</s></span><span class="tstat done">DONE</span><span class="go">&#8599;</span></a>
+            <a class="ticket" href="https://comply365.atlassian.net/browse/PPM-124" target="_blank" rel="noopener"><span class="key">PPM-124</span><span class="tt"><b>Advanced reminders</b><s>Prismatic &middot; Outlook &amp; Teams</s></span><span class="tstat done">DONE</span><span class="go">&#8599;</span></a>
+            <a class="ticket" href="https://comply365.atlassian.net/browse/PPM-42" target="_blank" rel="noopener"><span class="key">PPM-42</span><span class="tt"><b>Platform automation &amp; integration</b><s>Forms &harr; TM365 &middot; the engine concept</s></span><span class="tstat done">DONE</span><span class="go">&#8599;</span></a>
+          </div>
+          <div class="res-card" style="--dot:var(--green)">
+            <h3>Inter-line integrations</h3>
+            <a class="ticket" href="https://comply365.atlassian.net/browse/PPM-80" target="_blank" rel="noopener"><span class="key">PPM-80</span><span class="tt"><b>Training modules &harr; documents</b><s>CM365 &harr; TM365</s></span><span class="tstat done">DONE</span><span class="go">&#8599;</span></a>
+            <a class="ticket" href="https://comply365.atlassian.net/browse/PPM-126" target="_blank" rel="noopener"><span class="key">PPM-126</span><span class="tt"><b>Future-effective regulations</b><s>SM365 &middot; 2027 differentiator</s></span><span class="tstat wip">WIP</span><span class="go">&#8599;</span></a>
+            <a class="ticket" href="https://comply365.atlassian.net/browse/PPM-115" target="_blank" rel="noopener"><span class="key">PPM-115</span><span class="tt"><b>Standardise UI fonts &amp; colours</b><s>Band B buffer &middot; not counted</s></span><span class="tstat done">DONE</span><span class="go">&#8599;</span></a>
           </div>
         </div>
         <div class="res-foot">Links open in Jira &mdash; comply365.atlassian.net/browse/PPM-XX</div>
@@ -677,7 +773,7 @@ body.locked #fit{display:none}
   var prevB  = document.getElementById('prev');
   var nextB  = document.getElementById('next');
   var reduce = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
-  var i = 0, fireTimers = [];
+  var i = 0, fireTimers = [], buildTimers = [];
 
   // build step rail
   slides.forEach(function(s,ix){
@@ -699,7 +795,7 @@ body.locked #fit{display:none}
     stepEls.forEach(function(e,x){ e.classList.toggle('on', x===i); });
     prevB.disabled = (i===0);
     nextB.disabled = (i===slides.length-1);
-    if(slides[i].dataset.name === 'The ten') scheduleFire(600);
+    if(slides[i].dataset.name === 'The ten') buildTen();
   }
 
   function clearFire(){ fireTimers.forEach(clearTimeout); fireTimers = []; }
@@ -710,6 +806,47 @@ body.locked #fit{display:none}
     if(reduce){ rows.forEach(function(r){ r.classList.add('on'); }); return; }
     rows.forEach(function(r,x){
       fireTimers.push(setTimeout(function(){ r.classList.add('on'); }, (delay||0) + x*230));
+    });
+  }
+
+  // slide 5 build-out: reveal the twelve, cross the promise line
+  function buildTen(){
+    var dits=Array.prototype.slice.call(document.querySelectorAll('.dwall .dit'));
+    var bits=Array.prototype.slice.call(document.querySelectorAll('.beyond .bit'));
+    var segD=document.querySelector('.track .seg.d');
+    var cEl=document.getElementById('tenCount');
+    var badge=document.getElementById('pmBadge');
+    var mk=document.querySelector('.track .marker');
+    var scale=dits.length||12;
+    buildTimers.forEach(clearTimeout); buildTimers=[];
+    dits.forEach(function(d){ d.classList.remove('in'); });
+    bits.forEach(function(b){ b.classList.remove('in'); });
+    if(cEl) cEl.textContent='0';
+    if(segD) segD.style.width='0%';
+    if(badge) badge.classList.remove('show');
+    if(mk) mk.classList.remove('hit');
+    if(reduce){
+      dits.forEach(function(d){ d.classList.add('in'); });
+      bits.forEach(function(b){ b.classList.add('in'); });
+      if(cEl) cEl.textContent=String(dits.length);
+      if(segD) segD.style.width='100%';
+      if(badge) badge.classList.add('show');
+      if(mk) mk.classList.add('hit');
+      return;
+    }
+    var step=150, start=350;
+    dits.forEach(function(d,ix){
+      buildTimers.push(setTimeout(function(){
+        d.classList.add('in');
+        var n=ix+1;
+        if(cEl) cEl.textContent=String(n);
+        if(segD) segD.style.width=(n/scale*100)+'%';
+        if(n===10){ if(badge) badge.classList.add('show'); if(mk) mk.classList.add('hit'); }
+      }, start+ix*step));
+    });
+    var afterD=start+dits.length*step+250;
+    bits.forEach(function(b,ix){
+      buildTimers.push(setTimeout(function(){ b.classList.add('in'); }, afterD+ix*step));
     });
   }
 
